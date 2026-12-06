@@ -67,3 +67,47 @@ add_action('wp_head', function () {
     }, sck_package_faqs($product));
     echo '<script type="application/ld+json">' . wp_json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $items], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "</script>\n";
 }, 31);
+
+/**
+ * "Read before you buy": two or three relevant guides on every product
+ * page, chosen by product category, so guides get internal links from the
+ * pages Google already ranks.
+ */
+function sck_product_guides($product) {
+    $map = [
+        'solar-system-packages'    => ['solar-system-price-kenya', '10kw-solar-system-price-kenya', '3kw-solar-system-price-kenya'],
+        'lithium-batteries'        => ['lithium-battery-price-kenya', 'lithium-vs-gel-batteries-solar-kenya', 'how-to-size-solar-system-kenya'],
+        'solar-gel-batteries'      => ['lithium-vs-gel-batteries-solar-kenya', 'lithium-battery-price-kenya'],
+        'hybrid-solar-inverters'   => ['hybrid-inverter-vs-inverter-charger', 'how-to-size-solar-system-kenya', 'solar-system-price-kenya'],
+        'inverter-chargers'        => ['hybrid-inverter-vs-inverter-charger', '3kw-solar-system-price-kenya'],
+        'off-grid-solar-inverters' => ['hybrid-inverter-vs-inverter-charger', 'how-to-size-solar-system-kenya'],
+        'grid-tie-inverters'       => ['hybrid-inverter-vs-inverter-charger', 'solar-system-price-kenya'],
+        'pressurized-systems'      => ['solar-water-heater-kenya-guide'],
+        'monocrystalline'          => ['solar-system-price-kenya', 'how-to-size-solar-system-kenya'],
+        'mppt-charge-controller'   => ['how-to-size-solar-system-kenya', 'solar-system-price-kenya'],
+        'portable-power-stations'  => ['lithium-battery-price-kenya', 'solar-system-price-kenya'],
+        'solar-flood-light'        => ['how-to-choose-solar-company-kenya'],
+    ];
+    $slugs = [];
+    foreach (wp_get_post_terms($product->get_id(), 'product_cat', ['fields' => 'slugs']) as $c) {
+        if (isset($map[$c])) $slugs = array_merge($slugs, $map[$c]);
+    }
+    $slugs = array_unique($slugs ?: ['how-to-choose-solar-company-kenya', 'solar-system-price-kenya']);
+    $out = [];
+    foreach ($slugs as $s) {
+        $p = get_page_by_path($s, OBJECT, 'post');
+        if ($p && $p->post_status === 'publish') $out[] = $p;
+        if (count($out) >= 3) break;
+    }
+    return $out;
+}
+
+add_action('woocommerce_after_single_product_summary', function () {
+    global $product;
+    if (!$product) return;
+    $g = sck_product_guides($product);
+    if (!$g) return;
+    echo '<section class="pk-guides" aria-labelledby="pk-guides-h"><h2 id="pk-guides-h">Read before you buy</h2><ul>';
+    foreach ($g as $p) echo '<li><a href="' . esc_url(get_permalink($p)) . '">' . esc_html(get_the_title($p)) . ' <span aria-hidden="true">→</span></a></li>';
+    echo '</ul></section>';
+}, 13);

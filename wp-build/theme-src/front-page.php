@@ -219,11 +219,26 @@ get_header();
 </section>
 
 
+<!-- ============ GUIDES ============ -->
+<?php $sck_guides = get_posts(['post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 4]); if ($sck_guides) : $sck_blog = (int) get_option('page_for_posts'); ?>
+<section class="wrap hguides">
+  <div class="head-row rv">
+    <div><h2 class="h2">Solar guides and<br>real prices.</h2></div>
+    <?php if ($sck_blog) : ?><a class="link-arrow" href="<?php echo esc_url(get_permalink($sck_blog)); ?>">All guides <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><?php endif; ?>
+  </div>
+  <ul class="hg-list">
+    <?php foreach ($sck_guides as $g) : ?>
+    <li class="rv"><a href="<?php echo esc_url(get_permalink($g)); ?>"><span class="hg-t"><?php echo esc_html(get_the_title($g)); ?></span><span class="hg-x"><?php echo esc_html(wp_trim_words(get_the_excerpt($g), 18)); ?></span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></li>
+    <?php endforeach; ?>
+  </ul>
+</section>
+<?php endif; ?>
+
 <!-- ============ REVIEWS ============ -->
 <section class="wrap reviews">
   <div class="head-row rv">
     <div><h2 class="h2">What customers say<br>after handover.</h2></div>
-    <div class="ctrl"><span style="color:var(--ink-2)">★★★★★ rated by customers</span><button class="arrow" type="button" id="rev-prev" aria-label="Previous review"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="arrow" type="button" id="rev-next" aria-label="Next review"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    <div class="ctrl"><a class="rev-g" href="<?php echo esc_url(sck_branch('nairobi')['maps']); ?>" rel="noopener" style="color:var(--ink-2)">★★★★★ Read our Google reviews ↗</a><button class="arrow" type="button" id="rev-prev" aria-label="Previous review"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="arrow" type="button" id="rev-next" aria-label="Next review"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </div>
   <div class="rev-viewport" id="revs" aria-roledescription="carousel" aria-label="Customer reviews"><div class="rev-track" id="rev-track">
     <figure class="rev rv"><blockquote>“Very good seller. George is responsive and if he doesn’t have a product and says he will get it to you by a certain day, he sure keeps his word.”</blockquote><figcaption><span class="av">AR</span><span class="who"><b>Abu Rutunu</b><span class="mono">Nairobi · ★★★★★</span></span></figcaption></figure>

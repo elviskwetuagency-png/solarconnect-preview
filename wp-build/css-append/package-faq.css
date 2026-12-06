@@ -1,0 +1,15 @@
+/* sck-pkfaq-v1: package FAQ on product pages */
+.single-product .pk-faq{clear:both;width:100%;max-width:880px;margin:64px auto 0;padding:0}
+.pk-faq h2{font-size:clamp(26px,2.6vw,36px);font-weight:400;letter-spacing:-.03em;margin:0 0 18px}
+.pk-faq-list{border-top:1px solid var(--line,#e3e1dc)}
+.pk-fq{border-bottom:1px solid var(--line,#e3e1dc)}
+.pk-fq>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 4px;font-size:18px;letter-spacing:-.01em;line-height:1.35}
+.pk-fq>summary::-webkit-details-marker{display:none}
+.pk-sign{position:relative;flex-shrink:0;width:30px;height:30px;border-radius:999px;border:1px solid var(--line-2,#d6d3cc);transition:background .3s,border-color .3s}
+.pk-sign::before,.pk-sign::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.pk-sign::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+.pk-fq[open] .pk-sign{background:var(--ink,#111);border-color:var(--ink,#111);color:#fff}
+.pk-fq[open] .pk-sign::after{transform:translate(-50%,-50%) rotate(0deg)}
+.pk-a{padding:0 48px 22px 4px}
+.pk-a p{margin:0;font-size:16px;line-height:1.65;color:var(--ink-2,#444);max-width:64ch}
+.pk-a a{color:var(--ink,#111);text-decoration:underline;text-underline-offset:3px}

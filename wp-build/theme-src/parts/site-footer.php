@@ -103,11 +103,11 @@ $sck_terms   = ($sck_terms_id && get_post_status($sck_terms_id) === 'publish') ?
         <h3>Visit us</h3>
         <div class="branch">
           <?php echo $sck_pin; ?>
-          <div class="b-txt"><span class="b-name">Nairobi branch</span><span class="b-addr">Lusaka Road</span><a class="b-tel" href="tel:+254706636447"><?php echo $sck_tel; ?> 0706 636 447</a></div>
+          <div class="b-txt"><?php $sck_lp = function_exists('sck_branch_page_url') ? sck_branch_page_url('nairobi') : ''; ?><?php if ($sck_lp) : ?><a class="b-name" href="<?php echo esc_url($sck_lp); ?>">Nairobi branch</a><?php else : ?><span class="b-name">Nairobi branch</span><?php endif; ?><span class="b-addr">Lusaka Road</span><a class="b-tel" href="tel:+254706636447"><?php echo $sck_tel; ?> 0706 636 447</a><?php if (function_exists('sck_branch_hours_line')) : ?><span class="b-hrs"><?php echo esc_html(sck_branch_hours_line('nairobi')); ?></span><?php endif; ?><a class="b-map" href="<?php echo esc_url(sck_branch('nairobi')['maps']); ?>">View on Google Maps ↗</a></div>
         </div>
         <div class="branch">
           <?php echo $sck_pin; ?>
-          <div class="b-txt"><span class="b-name">Watamu branch</span><span class="b-addr">Watamu, Kilifi County</span><a class="b-tel" href="tel:+254705760861"><?php echo $sck_tel; ?> 0705 760 861</a><a class="b-map" href="https://www.google.com/maps/place/M2H7%2B23Q,+Watamu/@-3.3224125,40.0127344,17z">View on Google Maps ↗</a></div>
+          <div class="b-txt"><?php $sck_lp = function_exists('sck_branch_page_url') ? sck_branch_page_url('watamu') : ''; ?><?php if ($sck_lp) : ?><a class="b-name" href="<?php echo esc_url($sck_lp); ?>">Watamu branch</a><?php else : ?><span class="b-name">Watamu branch</span><?php endif; ?><span class="b-addr">Watamu, Kilifi County</span><a class="b-tel" href="tel:+254705760861"><?php echo $sck_tel; ?> 0705 760 861</a><?php if (function_exists('sck_branch_hours_line')) : ?><span class="b-hrs"><?php echo esc_html(sck_branch_hours_line('watamu')); ?></span><?php endif; ?><a class="b-map" href="<?php echo esc_url(sck_branch('watamu')['maps']); ?>">View on Google Maps ↗</a></div>
         </div>
       </div>
     </div>

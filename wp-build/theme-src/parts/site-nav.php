@@ -21,7 +21,7 @@ $sck_wa    = 'https://wa.me/254706636447?text=' . rawurlencode('Hello Solar Conn
 $sck_cur   = function ($k) use ($sck_nav_current) { return $k === $sck_nav_current ? ' aria-current="page"' : ''; };
 ?>
 <div class="ubar">
-  <div class="ubar-l"><span class="ubar-k">Visit or call</span><a href="tel:+254706636447">Nairobi · 0706 636 447</a><a href="tel:+254705760861">Watamu · 0705 760 861</a><a href="https://www.google.com/maps/place/M2H7%2B23Q,+Watamu/@-3.3224125,40.0127344,17z" class="ubar-map">Watamu map ↗</a></div>
+  <div class="ubar-l"><span class="ubar-k">Visit or call</span><a href="tel:+254706636447">Nairobi · 0706 636 447</a><a href="tel:+254705760861">Watamu · 0705 760 861</a><a href="<?php echo esc_url(sck_branch('watamu')['maps']); ?>" class="ubar-map">Watamu map ↗</a></div>
   <div class="ubar-r"><a href="<?php echo esc_url($sck_faqs); ?>"<?php echo $sck_cur('faqs'); ?>>FAQs</a><a href="<?php echo esc_url($sck_about); ?>">About us</a><a href="<?php echo esc_url($sck_acct); ?>">Order tracking</a><a href="<?php echo esc_url($sck_acct); ?>">Login / My account</a></div>
 </div>
 <div class="hnav">

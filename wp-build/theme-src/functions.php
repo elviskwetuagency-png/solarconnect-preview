@@ -96,6 +96,7 @@ require_once get_stylesheet_directory() . '/inc-checkout.php';
 require_once get_stylesheet_directory() . '/inc-projects.php';
 require_once get_stylesheet_directory() . '/inc-menu.php';
 require_once get_stylesheet_directory() . '/inc-redirects.php';
+require_once get_stylesheet_directory() . '/inc-local.php';
 
 
 /**

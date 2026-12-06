@@ -128,7 +128,7 @@ $shop = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop')
     <article class="abB-base rv">
       <span class="mono abB-k">Watamu branch</span>
       <h3>Watamu, Kilifi County</h3>
-      <div class="abB-base-links"><a class="btn btn-ink" href="tel:+254705760861">Call 0705 760 861</a><a class="btn btn-ghost" href="https://www.google.com/maps/place/M2H7%2B23Q,+Watamu/@-3.3224125,40.0127344,17z">Open in Maps ↗</a></div>
+      <div class="abB-base-links"><a class="btn btn-ink" href="tel:+254705760861">Call 0705 760 861</a><a class="btn btn-ghost" href="<?php echo esc_url(sck_branch('watamu')['maps']); ?>">Open in Maps ↗</a></div>
     </article>
   </div>
 </section>

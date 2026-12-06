@@ -108,12 +108,16 @@ $i_tel = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="cu
     <article class="abB-base rv">
       <span class="mono abB-k">Nairobi branch</span>
       <h3>Lusaka Road, Nairobi</h3>
-      <div class="abB-base-links"><a class="btn btn-ink" href="tel:+254706636447">Call 0706 636 447</a><a class="btn btn-ghost" href="<?php echo esc_url($wa('Hello Solar Connect Nairobi,')); ?>">WhatsApp</a><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Lusaka+Road+Nairobi">Directions ↗</a></div>
+      <?php echo sck_branch_hours_html('nairobi', 'sck-hours ct-hours'); ?>
+      <?php if (($sck_lp = sck_branch_page_url('nairobi'))) : ?><a class="link-arrow" href="<?php echo esc_url($sck_lp); ?>">Solar installation in Nairobi <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><?php endif; ?>
+      <div class="abB-base-links"><a class="btn btn-ink" href="tel:+254706636447">Call 0706 636 447</a><a class="btn btn-ghost" href="<?php echo esc_url($wa('Hello Solar Connect Nairobi,')); ?>">WhatsApp</a><a class="btn btn-ghost" href="<?php echo esc_url(sck_branch('nairobi')['maps']); ?>">Directions ↗</a></div>
     </article>
     <article class="abB-base rv">
       <span class="mono abB-k">Watamu branch</span>
       <h3>Watamu, Kilifi County</h3>
-      <div class="abB-base-links"><a class="btn btn-ink" href="tel:+254705760861">Call 0705 760 861</a><a class="btn btn-ghost" href="https://www.google.com/maps/place/M2H7%2B23Q,+Watamu/@-3.3224125,40.0127344,17z">Directions ↗</a></div>
+      <?php echo sck_branch_hours_html('watamu', 'sck-hours ct-hours'); ?>
+      <?php if (($sck_lp = sck_branch_page_url('watamu'))) : ?><a class="link-arrow" href="<?php echo esc_url($sck_lp); ?>">Solar installation in Watamu and Kilifi <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><?php endif; ?>
+      <div class="abB-base-links"><a class="btn btn-ink" href="tel:+254705760861">Call 0705 760 861</a><a class="btn btn-ghost" href="<?php echo esc_url(sck_branch('watamu')['maps']); ?>">Directions ↗</a></div>
     </article>
   </div>
 </section>

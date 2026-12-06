@@ -176,7 +176,7 @@ function sck_locations() {
                 ['Can I visit the Watamu branch?', 'Yes. Call 0705 760 861 and we will share directions and make sure someone is available to meet you.'],
             ],
             'meta_title' => 'Solar Installation in Watamu, Malindi & Kilifi | Solar Connect',
-            'meta_desc'  => 'Solar installers on the Kenyan coast. Our Watamu branch designs and installs solar for homes, villas, hotels and businesses across Kilifi County. Call 0705 760 861.',
+            'meta_desc'  => 'Solar installers on the Kenyan coast. Our Watamu branch installs solar for homes, villas, hotels and businesses across Kilifi County. Call 0705 760 861.',
             'img'     => 'about/rooftop-sky.webp',
             'img2'    => 'about/battery-rack.webp',
             'img_alt' => 'Solar installation on the Kenyan coast by Solar Connect Kenya',

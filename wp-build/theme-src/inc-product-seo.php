@@ -79,19 +79,20 @@ function sck_product_guides($product) {
         'lithium-batteries'        => ['lithium-battery-price-kenya', 'lithium-vs-gel-batteries-solar-kenya', 'how-to-size-solar-system-kenya'],
         'solar-gel-batteries'      => ['lithium-vs-gel-batteries-solar-kenya', 'lithium-battery-price-kenya'],
         'hybrid-solar-inverters'   => ['hybrid-inverter-vs-inverter-charger', 'how-to-size-solar-system-kenya', 'solar-system-price-kenya'],
-        'inverter-chargers'        => ['hybrid-inverter-vs-inverter-charger', '3kw-solar-system-price-kenya'],
-        'off-grid-solar-inverters' => ['hybrid-inverter-vs-inverter-charger', 'how-to-size-solar-system-kenya'],
-        'grid-tie-inverters'       => ['hybrid-inverter-vs-inverter-charger', 'solar-system-price-kenya'],
+        'inverter-chargers'        => ['hybrid-inverter-vs-inverter-charger', 'off-grid-solar-system-kenya', '3kw-solar-system-price-kenya'],
+        'off-grid-solar-inverters' => ['off-grid-solar-system-kenya', 'hybrid-inverter-vs-inverter-charger', 'how-to-size-solar-system-kenya'],
+        'grid-tie-inverters'       => ['single-phase-vs-three-phase-solar-inverter-kenya', 'hybrid-inverter-vs-inverter-charger', 'solar-system-price-kenya'],
         'pressurized-systems'      => ['solar-water-heater-kenya-guide'],
-        'monocrystalline'          => ['solar-system-price-kenya', 'how-to-size-solar-system-kenya'],
-        'mppt-charge-controller'   => ['how-to-size-solar-system-kenya', 'solar-system-price-kenya'],
-        'portable-power-stations'  => ['lithium-battery-price-kenya', 'solar-system-price-kenya'],
+        'monocrystalline'          => ['solar-panel-prices-kenya', 'solar-system-price-kenya', 'how-to-size-solar-system-kenya'],
+        'mppt-charge-controller'   => ['off-grid-solar-system-kenya', 'how-to-size-solar-system-kenya', 'solar-panel-prices-kenya'],
+        'portable-power-stations'  => ['portable-power-station-kenya', 'lithium-battery-price-kenya', 'solar-system-price-kenya'],
         'solar-flood-light'        => ['how-to-choose-solar-company-kenya'],
     ];
     $slugs = [];
     foreach (wp_get_post_terms($product->get_id(), 'product_cat', ['fields' => 'slugs']) as $c) {
         if (isset($map[$c])) $slugs = array_merge($slugs, $map[$c]);
     }
+    if (preg_match('/three phase|3ph|SG04LP3|HP3|EH3P/i', $product->get_name())) array_unshift($slugs, 'single-phase-vs-three-phase-solar-inverter-kenya');
     $slugs = array_unique($slugs ?: ['how-to-choose-solar-company-kenya', 'solar-system-price-kenya']);
     $out = [];
     foreach ($slugs as $s) {

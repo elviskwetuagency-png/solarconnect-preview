@@ -107,7 +107,7 @@ $sck_terms   = ($sck_terms_id && get_post_status($sck_terms_id) === 'publish') ?
         </div>
         <div class="branch">
           <?php echo $sck_pin; ?>
-          <div class="b-txt"><?php $sck_lp = function_exists('sck_branch_page_url') ? sck_branch_page_url('watamu') : ''; ?><?php if ($sck_lp) : ?><a class="b-name" href="<?php echo esc_url($sck_lp); ?>">Watamu branch</a><?php else : ?><span class="b-name">Watamu branch</span><?php endif; ?><span class="b-addr">Watamu, Kilifi County</span><a class="b-tel" href="tel:+254705760861"><?php echo $sck_tel; ?> 0705 760 861</a><?php if (function_exists('sck_branch_hours_line')) : ?><span class="b-hrs"><?php echo esc_html(sck_branch_hours_line('watamu')); ?></span><?php endif; ?><a class="b-map" href="<?php echo esc_url(sck_branch('watamu')['maps']); ?>">View on Google Maps ↗</a></div>
+          <div class="b-txt"><?php $sck_lp = function_exists('sck_branch_page_url') ? sck_branch_page_url('watamu') : ''; ?><?php if ($sck_lp) : ?><a class="b-name" href="<?php echo esc_url($sck_lp); ?>">Watamu branch</a><?php else : ?><span class="b-name">Watamu branch</span><?php endif; ?><span class="b-addr">Watamu, Kilifi County</span><a class="b-tel" href="tel:+254705760861"><?php echo $sck_tel; ?> 0705 760 861</a><?php if (function_exists('sck_branch_hours_line')) : ?><span class="b-hrs"><?php echo esc_html(sck_branch_hours_line('watamu')); ?></span><?php endif; ?><a class="b-map" href="https://mombasa.solarconnectkenya.com/">Solar in Mombasa ↗</a><a class="b-map" href="<?php echo esc_url(sck_branch('watamu')['maps']); ?>">View on Google Maps ↗</a></div>
         </div>
       </div>
     </div>

@@ -101,6 +101,7 @@ $other_url = sck_branch_page_url($other);
       <div><span class="mono">Opening hours</span><?php echo sck_branch_hours_html($bk); ?></div>
     </div>
     <div class="abB-base-links"><a class="btn btn-ink" href="tel:<?php echo esc_attr($b['tel']); ?>">Call <?php echo esc_html($b['phone']); ?></a><a class="btn btn-ghost" href="<?php echo esc_url($b['maps']); ?>" rel="noopener">Directions on Google Maps ↗</a></div>
+    <?php if ($bk === 'watamu') : ?><p class="lc-other">In Mombasa? See <a href="https://mombasa.solarconnectkenya.com/solar-installation-mombasa/">solar installation in Mombasa</a> on our coast site.</p><?php endif; ?>
     <?php if ($other_url) : ?><p class="lc-other">Further away? Our <a href="<?php echo esc_url($other_url); ?>"><?php echo esc_html(sck_branch($other)['label']); ?> in <?php echo esc_html(sck_branch($other)['town']); ?></a> may be closer.</p><?php endif; ?>
   </div>
   <figure class="media lc-map rv"><iframe src="<?php echo esc_url($b['embed']); ?>" title="Map to Solar Connect Kenya, <?php echo esc_attr($b['label']); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></figure>

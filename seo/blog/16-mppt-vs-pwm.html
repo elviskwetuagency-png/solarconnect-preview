@@ -1,0 +1,59 @@
+<div class="sck-answer"><span class="mono">Quick answer</span><p>An <strong>MPPT</strong> charge controller converts the panels' higher voltage into extra charging current, so it harvests noticeably more energy than a <strong>PWM</strong> controller and lets you use large, low-cost-per-watt panels. PWM is cheaper but only suits small 12V systems with matching 18V panels. In our shop, MPPT controllers cost from <strong>KSh 11,500</strong> (Felicity 30A) to <strong>KSh 36,000</strong> (Felicity 120A).</p></div>
+
+<nav class="sck-toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#what-a-controller-does">What a charge controller does</a></li><li><a href="#pwm">How PWM works</a></li><li><a href="#mppt">How MPPT works</a></li><li><a href="#which-to-choose">Which to choose</a></li><li><a href="#sizing">How to size an MPPT controller</a></li><li><a href="#prices">MPPT controller prices</a></li><li><a href="#faqs">FAQs</a></li></ol></nav>
+
+<p>If you are building a solar system with a separate inverter or inverter charger, you need a charge controller between the panels and the battery. The choice between PWM and MPPT affects how much power you get from every panel you buy.</p>
+
+<h2 id="what-a-controller-does">What a charge controller does</h2>
+<p>A charge controller sits between your solar panels and your battery. It charges the battery at the right voltage, stops overcharging, and protects the battery from being drained back into the panels at night. Hybrid inverters have one built in; inverter chargers and standalone battery systems need a separate one. See <a href="/blog/hybrid-inverter-vs-inverter-charger/">hybrid inverter vs inverter charger</a>.</p>
+
+<h2 id="pwm">How PWM works</h2>
+<p>A PWM (pulse width modulation) controller connects the panel almost directly to the battery and switches it on and off to control charging. The panel is forced to work at the battery's voltage, about 12 to 14V for a 12V battery. A panel designed to work best at 18V therefore loses part of its potential output.</p>
+<ul>
+<li>Low cost and simple</li>
+<li>Only suits panels whose voltage matches the battery, such as <a href="/product/100w-18v-monocrystaline-panels/">18V panels on a 12V battery</a></li>
+<li>Wastes energy with large, higher-voltage panels</li>
+</ul>
+
+<h2 id="mppt">How MPPT works</h2>
+<p>An MPPT (maximum power point tracking) controller constantly finds the voltage at which the panels produce the most power, then converts that higher voltage down to the battery's voltage while increasing the current. In practice it harvests clearly more energy than PWM, especially in the morning, late afternoon and on hazy days, and it lets you wire panels in series at higher voltage.</p>
+<ul>
+<li>More energy from the same panels</li>
+<li>Works with large, cheap-per-watt panels like the <a href="/product/580w-52v-jinko-monocrystaline-halfcell-panel/">Jinko 580W</a></li>
+<li>Thinner cables, because series strings carry less current</li>
+<li>Supports 12V, 24V and 48V batteries on most models</li>
+</ul>
+
+<h2 id="which-to-choose">Which to choose</h2>
+<p><strong>Choose PWM only</strong> for a very small 12V setup, such as one or two 100W to 200W panels running lights and phone charging, where the controller cost matters most.</p>
+<p><strong>Choose MPPT</strong> for anything larger: 24V or 48V batteries, more than about 300W of panels, or large modern panels. The extra energy usually pays back the price difference quickly, and large panels are far cheaper per watt. Our <a href="/blog/solar-panel-prices-kenya/">solar panel price guide</a> shows the difference.</p>
+
+<h2 id="sizing">How to size an MPPT controller</h2>
+<ol>
+<li><strong>Current rating:</strong> divide the total panel watts by the battery voltage, then add about 25%. For example, 1,200W of panels on a 24V battery is 1,200 ÷ 24 = 50A, so choose a 60A controller.</li>
+<li><strong>Input voltage:</strong> the open-circuit voltage of your panel string, on a cool morning, must stay below the controller's maximum PV input voltage. Check the controller's datasheet.</li>
+<li><strong>Battery voltage:</strong> confirm the controller supports your battery (12V, 24V or 48V) and lithium charging if you use lithium.</li>
+</ol>
+
+<h2 id="prices">MPPT controller prices</h2>
+<table><thead><tr><th>Controller</th><th>Battery voltage</th><th>Price</th></tr></thead><tbody>
+<tr><td><a href="/product/30a-12v-24v-felicity-mppt-charge-controller/">Felicity 30A MPPT</a></td><td>12V / 24V</td><td>KSh 11,500</td></tr>
+<tr><td><a href="/product/sccm4524-ii-45a-12v-24v-felicity-mppt-charge-controller/">Felicity SCCM4524-II 45A</a></td><td>12V / 24V</td><td>KSh 14,000</td></tr>
+<tr><td><a href="/product/sccm4548-ii-45a-12v-24v-48v-felicity-mppt-charge-controller/">Felicity SCCM4548-II 45A</a></td><td>12V / 24V / 48V</td><td>KSh 17,500</td></tr>
+<tr><td><a href="/product/sccm6048-ii-60a-12v-24v-48v-felicity-mppt-charge-controller/">Felicity SCCM6048-II 60A</a></td><td>12V / 24V / 48V</td><td>KSh 24,000</td></tr>
+<tr><td><a href="/product/sccm8048-ii-80a-12v-24v-48v-felicity-mppt-charge-controller/">Felicity SCCM8048-II 80A</a></td><td>12V / 24V / 48V</td><td>KSh 26,000</td></tr>
+<tr><td><a href="/product/must-80a-mppt-solar-charge-controller-pc18-8025f/">Must PC18-8025F 80A</a></td><td>See product page</td><td>KSh 27,000</td></tr>
+<tr><td><a href="/product/sccm10048-ii-100a-12v-24v-48v-felicity-mppt-charge-controller/">Felicity SCCM10048-II 100A</a></td><td>12V / 24V / 48V</td><td>KSh 32,000</td></tr>
+<tr><td><a href="/product/sccm12048-ii-120a-12v-24v-48v-felicity-mppt-charge-controller/">Felicity SCCM12048-II 120A</a></td><td>12V / 24V / 48V</td><td>KSh 36,000</td></tr>
+</tbody></table>
+<p class="sck-note">Prices are from our shop at the time of writing.</p>
+
+<div class="sck-cta-inline"><p>Tell us your panels and battery, and we will pick the right controller.</p><a class="btn btn-sun" href="https://wa.me/254706636447?text=Hello%20Solar%20Connect%2C%20I%20need%20help%20choosing%20a%20charge%20controller.">Choose my controller</a></div>
+
+<h2 id="faqs">FAQs</h2>
+<div class="fq-list">
+<details class="fq"><summary>Is MPPT better than PWM?<span class="fq-sign" aria-hidden="true"></span></summary><div class="fq-a"><p>For most systems, yes. MPPT harvests more energy from the same panels and works with large, higher-voltage panels. PWM only makes sense for very small 12V systems.</p></div></details>
+<details class="fq"><summary>How much is an MPPT charge controller in Kenya?<span class="fq-sign" aria-hidden="true"></span></summary><div class="fq-a"><p>In our shop, MPPT controllers cost from KSh 11,500 (Felicity 30A) to KSh 36,000 (Felicity 120A).</p></div></details>
+<details class="fq"><summary>What size charge controller do I need?<span class="fq-sign" aria-hidden="true"></span></summary><div class="fq-a"><p>Divide your panel watts by the battery voltage and add about 25%. For 1,200W of panels on a 24V battery, a 60A MPPT controller fits.</p></div></details>
+<details class="fq"><summary>Do I need a charge controller with a hybrid inverter?<span class="fq-sign" aria-hidden="true"></span></summary><div class="fq-a"><p>No. Hybrid inverters have an MPPT charge controller built in. You need a separate one with an inverter charger or a battery-only system.</p></div></details>
+</div>

@@ -7,6 +7,8 @@ if (!defined('ABSPATH')) exit;
 
 function sck_motion_enabled() {
     if (is_admin()) return false;
+    /* switch: option sck_motion_live (set to 0 to turn the layer off); ?motion=1 forces it on for testing */
+    if (!get_option('sck_motion_live') && !isset($_GET['motion'])) return false;
     if (function_exists('is_cart') && (is_cart() || is_checkout() || is_account_page())) return false;
     return true;
 }

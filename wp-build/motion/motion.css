@@ -1,0 +1,21 @@
+/* Motion layer support (motion.js) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.wi { display: inline-block; will-change: transform; }
+/* hero: GSAP runs the intro and the scroll drift */
+.mo .hero-sub, .mo .hero-actions > *, .mo .hstat { opacity: 0; }
+.gsap-on .hero h1 .ln > span { animation: none; }
+.gsap-on .hero h1 .ln { overflow: visible; }
+.gsap-on .hero-bg { overflow: hidden; }
+.gsap-on .hero-bg .bg-vid { transition: none; }
+/* scroll reveals: GSAP owns them */
+.gsap-on .rv, .gsap-on .rv.pre { transition: none; }
+.gsap-on .rv.pre { transform: none; opacity: 1; }
+.gsap-on .gband-bg, .gsap-on .cta-frame > img { will-change: transform; }
+.gsap-on .track { will-change: transform; }
+/* magnetic buttons move with the cursor instead of the hover lift */
+.gsap-on .btn:hover, .gsap-on .arrow-pill:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) { .mo .hero-sub, .mo .hero-actions > *, .mo .hstat { opacity: 1; } }

@@ -6,7 +6,8 @@ html.lenis, html.lenis body { height: auto; }
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
 .wi { display: inline-block; will-change: transform; }
 /* hero: GSAP runs the intro and the scroll drift */
-.mo .hero-sub, .mo .hero-actions > *, .mo .hstat { opacity: 0; }
+.mo .hero-sub, .mo .hero-actions > *, .mo .hstat, .mo .hero h1 { opacity: 0; }
+.mo .hero h1 .ln > span { animation: none; }
 .gsap-on .hero h1 .ln > span { animation: none; }
 .gsap-on .hero h1 .ln { overflow: visible; }
 .gsap-on .hero-bg { overflow: hidden; }
@@ -18,4 +19,4 @@ html.lenis, html.lenis body { height: auto; }
 .gsap-on .track { will-change: transform; }
 /* magnetic buttons move with the cursor instead of the hover lift */
 .gsap-on .btn:hover, .gsap-on .arrow-pill:hover { transform: none; }
-@media (prefers-reduced-motion: reduce) { .mo .hero-sub, .mo .hero-actions > *, .mo .hstat { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mo .hero-sub, .mo .hero-actions > *, .mo .hstat, .mo .hero h1 { opacity: 1; } }

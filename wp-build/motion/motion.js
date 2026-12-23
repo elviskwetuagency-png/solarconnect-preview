@@ -92,7 +92,7 @@
     var title = hero.querySelector('h1');
     var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
     if (vid) { tl.fromTo(vid, { scale: 1.18 }, { scale: 1, duration: 2.6, ease: 'power3.out' }, 0); }
-    if (title) { tl.fromTo(split(title), { yPercent: 115 }, { yPercent: 0, duration: 1.3, stagger: 0.045, clearProps: 'transform' }, 0.15); }
+    if (title) { tl.fromTo(split(title), { yPercent: 115 }, { yPercent: 0, duration: 1.3, stagger: 0.045, clearProps: 'transform' }, 0.15); gsap.set(title, { opacity: 1 }); }
     var rest = hero.querySelectorAll('.hero-sub, .hero-actions > *, .hstat');
     if (rest.length) { tl.fromTo(rest, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.08, clearProps: 'transform,opacity' }, 0.6); }
     hero.querySelectorAll('.hstat b').forEach(function (b, i) { var tw = countUp(b, false); if (tw) { tw.pause(); tl.add(function () { tw.play(); }, 0.8 + i * 0.08); } });
